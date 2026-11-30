@@ -54,14 +54,14 @@ void Character::equip(AMateria *m)
 	unsigned int i = 0;
 	unsigned int j = 0;
 
-	while (j < _size)
-	{
-	    if (_floor[j] == m)
-	        _floor[j] = NULL;
-	    j++;
-	}
 	while (i < SIZE)
 	{
+		while (j < _size)
+		{
+	    	if (_floor[j] == m)
+	    	    _floor[j] = NULL;
+	    	j++;
+		}
 		if (!_m[i])
 		{
 			_m[i] = m;
@@ -135,9 +135,7 @@ void Character::clearRessources()
 	{
 		if (_m[i])
 		{
-			std::cout << "2" << std::endl;
 			delete _m[i];
-			std::cout << "1" << std::endl;
 			_m[i] = NULL;
 		}
 		i++;
