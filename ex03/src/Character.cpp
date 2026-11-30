@@ -56,14 +56,14 @@ void Character::equip(AMateria *m)
 
 	while (i < SIZE)
 	{
-		while (j < _size)
-		{
-	    	if (_floor[j] == m)
-	    	    _floor[j] = NULL;
-	    	j++;
-		}
 		if (!_m[i])
 		{
+			while (j < _size)
+			{
+	    		if (_floor[j] == m)
+	    		    _floor[j] = NULL;
+	    		j++;
+			}
 			_m[i] = m;
 			break;
 		}
