@@ -17,50 +17,49 @@
 #include "AMateria.hpp"
 #include "Cure.hpp"
 #include "Ice.hpp"
-#include "iostream"
 
-int	main(void)
+int main(void)
 {
-	IMateriaSource *src = new MateriaSource();
-	src->learnMateria(new Ice());
-	src->learnMateria(new Cure());
-	ICharacter *me = new Character("me");
-	ICharacter *test = new Character("test");
-	AMateria *tmp;
-	AMateria *TestUnqipe;
-	tmp = src->createMateria("ice");
+    IMateriaSource *src = new MateriaSource();
+    src->learnMateria(new Ice());
+    src->learnMateria(new Cure());
 
-	// save pointer for unequip test
-	TestUnqipe = tmp;
-	test->equip(TestUnqipe);
-	////////////////
-	me->equip(tmp);
-	tmp = src->createMateria("cure");
-	me->equip(tmp);
-	tmp = src->createMateria("ice");
-	me->equip(tmp);
-	// test inexistante AMateria
-	tmp = src->createMateria("false");
-	me->equip(tmp);
-	///////////////
-	ICharacter *bob = new Character("bob");
-	me->use(0, *bob);
-	me->use(1, *bob);
-	me->use(2, *bob);
-	me->use(3, *bob);
-	// test tab[] > 3 = print nothing (no bugs)
-	me->use(4, *bob);
-	// tester unequip 
-	me->unequip(0);
-	// print nothing
-	me->use(0, *bob);
-	// proof Amateria not delete after unequip
-	std::cout << "testUnquip" << std::endl;
-	test->use(0,*bob);
-	///////////////////
-	// delete bob;
-	delete me;
-	// delete test;
-	delete src;
-	return (0);
+    ICharacter *me = new Character("me");
+    ICharacter *bob = new Character("bob");
+    AMateria *tmp;
+    AMateria *TestUnqipe;
+
+    tmp = src->createMateria("ice");
+    TestUnqipe = tmp;
+    me->equip(tmp);
+
+    tmp = src->createMateria("cure");
+    me->equip(tmp);
+
+    tmp = src->createMateria("ice");
+    me->equip(tmp);
+
+    // Test d'une Materia inexistante
+    tmp = src->createMateria("false");
+    me->equip(tmp);
+
+    // Test use
+    me->use(0, *bob);
+    me->use(1, *bob);
+    me->use(2, *bob);
+    me->use(3, *bob);
+    me->use(4, *bob);
+
+    // Test unequip
+    me->unequip(0);
+    me->use(0, *bob);
+
+    // Vérifier que la Materia existe toujours
+    TestUnqipe->use(*bob);
+
+    delete bob;
+    delete me;
+    delete src;
+
+    return (0);
 }

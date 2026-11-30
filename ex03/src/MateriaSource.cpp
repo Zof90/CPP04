@@ -22,7 +22,7 @@ MateriaSource::MateriaSource():IMateriaSource()
 }
 MateriaSource::MateriaSource(const MateriaSource &other):IMateriaSource()
 {
-    *this = other;
+    copyRessources(other);
 }
 MateriaSource::~MateriaSource()
 {
@@ -60,21 +60,21 @@ AMateria *MateriaSource::createMateria(std::string const &type)
         if (!_slot[i])
             return(NULL);
         else if (_slot[i]->getType() == type)
-            break;
+            return (_slot[i]->clone());
         i++;
     }
-    return (_slot[i]->clone());
+    return(NULL);
 }
 
 void MateriaSource::copyRessources(const MateriaSource& materiaSource)
 {
     unsigned i = 0;
-    _slot = new AMateria*[4];
+    _slot = new AMateria*[4]();
 	while(i < SIZE)
 	{
 		if (!materiaSource._slot[i])
             break;
-		_slot[i] = materiaSource._slot[i];
+		_slot[i] = materiaSource._slot[i]->clone();
 		i++;
 	}
 }

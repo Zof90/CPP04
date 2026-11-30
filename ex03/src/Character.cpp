@@ -17,6 +17,12 @@
 #include <cstddef>
 #define SIZE 4
 
+Character::Character() : _name("Default"), _size(4)
+{
+    _m = new AMateria*[4]();
+    _floor = new AMateria*[4]();
+}
+
 Character::Character(const std::string &name) : ICharacter(), _name(name), _size(SIZE)
 {
 	_m = new AMateria *[4]();
@@ -24,7 +30,7 @@ Character::Character(const std::string &name) : ICharacter(), _name(name), _size
 }
 Character::Character(const Character& other)
 {
-	*this = other;
+	copyRessources(other);
 }
 Character& Character::operator=(const Character& other)
 {
@@ -46,6 +52,14 @@ const std::string &Character::getName() const
 void Character::equip(AMateria *m)
 {
 	unsigned int i = 0;
+	unsigned int j = 0;
+
+	while (j < _size)
+	{
+	    if (_floor[j] == m)
+	        _floor[j] = NULL;
+	    j++;
+	}
 	while (i < SIZE)
 	{
 		if (!_m[i])
@@ -64,11 +78,13 @@ void Character::storeFloor(AMateria *m)
 		i = 0;
 		_size *=2;
 		AMateria **tmp = new AMateria*[_size]();
-		while(i < _size)
+		while(i < _size / 2)
 		{
 			tmp[i] = _floor[i];
 			i++;
 		}
+		delete [] _floor;
+		_floor = tmp;
 	}
 	i = 0;
 	while (i < _size)
@@ -91,7 +107,7 @@ void Character::unequip(int idx)
 }
 void Character::use(int idx, ICharacter& target) 
 {
-	if ((idx >= 0 || idx <= 3) && _m[idx])
+	if ((idx >= 0 && idx <= 3) && _m[idx])
 	{
 		_m[idx]->use(target);
 	}
@@ -99,15 +115,14 @@ void Character::use(int idx, ICharacter& target)
 void Character::copyRessources(const Character& character)
 {
 	_m = new AMateria *[4]();
-	_floor = new AMateria *[4]();
 	unsigned int i = 0;
 	_name = character._name;
 	_size = character._size;
+	_floor = new AMateria *[_size]();
 	while(i < SIZE)
 	{
-		if (!character._m[i])
-			break;
-		_m[i] = character._m[i];
+		if (character._m[i])
+			_m[i] = character._m[i]->clone();
 		i++;
 	}
 }

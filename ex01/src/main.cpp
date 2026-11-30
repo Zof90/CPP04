@@ -34,7 +34,6 @@ int	main(void)
 	i = 0;
 	while(i < LEN)
 		delete p[i++];
-	return (0);
     Dog a;
     Dog b(a);
     Dog c;
@@ -44,4 +43,5 @@ int	main(void)
     Cat e(d);
     Cat f;
     f = d;
+	return (0);
 }
