@@ -13,6 +13,7 @@
 #include "Cat.hpp"
 #include "Dog.hpp"
 #include <WrongAnimal.hpp>
+#include <WrongCat.hpp>
 #include <iostream>
 
 int	main(void)
@@ -29,11 +30,11 @@ int	main(void)
 	delete meta;
 	delete i;
 	delete j;
-	// const WrongAnimal	*wronganimal = new WrongAnimal();
-	// const WrongAnimal	*wrongcat = new WrongCat;
-	// std::cout << wrongcat->getType() << " " << std::endl;
-	// wrongcat->makeSound(); // will output the Wrong animal sound! j->
-	// delete wronganimal;
-	// delete wrongcat;
+	const WrongAnimal	*wronganimal = new WrongAnimal();
+	const WrongAnimal	*wrongcat = new WrongCat();
+	std::cout << wrongcat->getType() << " " << std::endl;
+	wrongcat->makeSound(); // will output the Wrong animal sound! j->
+	delete wronganimal;
+	delete wrongcat;
 	return (0);
 }

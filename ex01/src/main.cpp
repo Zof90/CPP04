@@ -19,7 +19,7 @@ int	main(void)
 {
 	const Animal	*dog = new Dog();
 	const Animal	*cat = new Cat();
-	Animal **p = new Animal*[LEN];
+	Animal *p[100];
 	int i = 0;
 
 	delete cat;	
@@ -33,9 +33,15 @@ int	main(void)
 	}
 	i = 0;
 	while(i < LEN)
-	{
 		delete p[i++];
-	}
-	delete[] p;
 	return (0);
+    Dog a;
+    Dog b(a);
+    Dog c;
+    c = a;
+
+    Cat d;
+    Cat e(d);
+    Cat f;
+    f = d;
 }

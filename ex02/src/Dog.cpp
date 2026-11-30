@@ -29,11 +29,16 @@ Dog::~Dog()
 }
 Dog::Dog(const Dog &other) : Animal(other)
 {
+	_brain = new Brain(*other._brain);
 	_type = other._type;
 }
 Dog &Dog::operator=(const Dog &other)
 {
-	_type = other._type;
+	if (this != &other)
+	{
+		_type = other._type;
+		*_brain = *other._brain;
+	}
 	return (*this);
 }
 

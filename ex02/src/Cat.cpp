@@ -29,10 +29,15 @@ Cat::~Cat()
 Cat::Cat(const Cat &other) : Animal(other)
 {
 	_type = other._type;
+	_brain = new Brain(*other._brain);
 }
 Cat &Cat::operator=(const Cat &other)
 {
-	_type = other._type;
+	if ( this != &other)
+	{
+		_type = other._type;
+		*_brain = *other._brain;
+	}
 	return (*this);
 }
 void Cat::makeSound() const

@@ -34,8 +34,18 @@ int	main(void)
 	i = 0;
 	while(i < LEN)
 	{
+		p[i]->makeSound();
 		delete p[i++];
 	}
 	delete[] p;
+    Dog a;
+    Dog b(a);
+    Dog c;
+    c = a;
+
+    Cat d;
+    Cat e(d);
+    Cat f;
+    f = d;
 	return (0);
 }
